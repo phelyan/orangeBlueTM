@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<settings enableScaling="true" backgroundFillColor="0,0,0"/>
+	<variables>
+		DataColour="199,199,199"
+		LeftColour="22,50,84"
+		BottomColour="84,46,22"
+		Shadow="128,0,0,0"
+		DataOffset="Panel.11"
+		TextFont="Franklin Gothic"
+	</variables>
+
+	<!-- Hide default player -->
+	<element type="PlayerBar" width="0" height="0"/>
+
+	<!-- Album cover serves as background -->
+	<element type="AlbumCover" xAnchor="Panel.16" yAnchor="0" widthDock="Panel.Width.84" heightDock="Panel.Width.84" aspectRatio="zoomKeep" brightness="0.05"/>
+
+	<!-- Coloured blocks -->
+	<element type="Block" bg="LeftColour" xAnchor="0" yAnchor="0" widthDock="x:Panel.16" heightDock="Panel.Height"/>
+	<element type="Block" bg="BottomColour" xAnchor="0" yAnchor="Panel.82.5" widthDock="Panel" heightDock="Panel.Height"/>
+
+	<!-- Artist Picture -->
+	<element type="Block" xAnchor="DataOffset" yAnchor="Panel.12" widthDock="Panel.Width.10" heightDock="Panel.Width.10" x="3" y="3" bg="Shadow"/>
+	<element type="ArtistPicture" pictureSize="Square" id="Tracks[0]" xAnchor="DataOffset" yAnchor="Panel.12" widthDock="Panel.Width.10" heightDock="Panel.Width.10" />
+
+	<!-- Track info and its drop shadow -->
+	<element type="Block" font="TextFont" style="Bold" size="24" fg="Shadow">
+		<element type="Field" id="Title" xAnchor="DataOffset" yAnchor="Panel.70" x="3" y="3" />
+		<element type="Field" id="albumArtist" xAnchor="DataOffset" yAnchor="Panel.73.4" x="3" y="3" />
+		<element type="Field" id="albumAndYear" xAnchor="DataOffset" yAnchor="Panel.76.8" x="3" y="3"/>
+	</element>
+	<element type="Block" font="TextFont" style="Bold" size="24" fg="DataColour">
+		<element type="Field" id="Title" xAnchor="DataOffset" yAnchor="Panel.70" />
+		<element type="Field" id="albumArtist" xAnchor="DataOffset" yAnchor="Panel.73.4" />
+		<element type="Field" id="albumAndYear" xAnchor="DataOffset" yAnchor="Panel.76.8"/>
+	</element>
+
+	<!-- Progess Bar -->
+	<element type="ProgressBar" xAnchor="Panel.8" yAnchor="Panel.85" widthDock="x:Panel.92" bg="Shadow" fg="DataColour" height="4" />
+
+	<!-- Player Controls -->
+	<element type="Block" font="Segoe MDL2 Assets" style="Bold" size="24" fg="Shadow" mouseOverFg="Shadow">
+		<element type="Text" xAnchor="Panel.11" yAnchor="Panel.90" widthDock="Panel.2" mouseOverFg="DataColour" onClick="playPrevious">&#xE76B;</element>
+		<element type="Text" xAnchor="Panel.19" yAnchor="Panel.90" widthDock="Panel.2" mouseOverFg="DataColour" onClick="playPause" visibleTrigger="Playing">&#xE769;</element>
+		<element type="Text" xAnchor="Panel.19" yAnchor="Panel.90" widthDock="Panel.2" mouseOverFg="DataColour" onClick="playPause" visibleTrigger="NotPlaying">&#xE768;</element>
+		<element type="Text" xAnchor="Panel.27" yAnchor="Panel.90" widthDock="Panel.2" mouseOverFg="DataColour" onClick="playNext">&#xE76C;</element>
+	</element>
+
+	<!-- Up Next -->
+	<element type="Block" font="TextFont" style="Bold" size="10" fg="Shadow">
+		<element type="Text" xAmchor="Panel.50" widthDock="x:Panel.89" align="right" yAnchor="Panel.88.5">Coming up...</element>
+		<element type="Field" id="Tracks[1]" xAnchor="Panel.50" widthDock="x:Panel.89" align="right" yAnchor="Panel.90.5"><child id="albumArtist"/><child type="Text"> - </child><child id="Title"/></element>
+		<element type="Field" id="Tracks[1]" xAnchor="Panel.50" widthDock="x:Panel.89" align="right" yAnchor="Panel.92.5"><child id="albumAndYear"/></element>
+	</element>
+
+</root>
